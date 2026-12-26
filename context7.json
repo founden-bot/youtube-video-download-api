@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Suprsonic YouTube & Multi-Platform Video Download API (8 Languages)",
+  "description": "Cloud-safe YouTube, TikTok, Instagram Reels, Facebook, and X video download, audio extraction, clipping, and transcript API examples in 8 languages plus OpenAPI and Postman.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "node_modules"
+  ],
+  "rules": [
+    "Use Suprsonic endpoints `/v1/video/download`, `/v1/video/captions`, and `/v1/audio/transcribe` to bypass datacenter IP blocks with zero local yt-dlp or FFmpeg.",
+    "Try live in browser with zero login at https://suprsonic.ai/playground. Failed downloads cost $0."
+  ]
+}
