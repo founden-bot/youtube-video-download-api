@@ -138,9 +138,12 @@ continues where it stopped. The same call on one video gives its details and for
 | The details of a video, or the list of a playlist or channel | 1 credit |
 | No file, or asking whether it is ready | nothing |
 
-500 credits are $9 once, without a subscription: 166 videos at about $0.05 each. $25 buys 2,000, and larger packs and monthly plans bring a
-video to about $0.03 ([prices](https://suprsonic.ai/plans?utm_source=youtube-video-download-api&utm_medium=readme)). An agent
-can also [pay per call](https://suprsonic.ai/pay-per-call?utm_source=youtube-video-download-api&utm_medium=readme), $0.08, without an account.
+The [$9 Starter Pack](https://suprsonic.ai/get-api-key?buy_pack=starter_500&sent_by=youtube_video_download_api&utm_source=youtube-video-download-api&utm_medium=readme) buys 500 credits once. That covers 166 full videos or 250 audio files.
+Use an API key for long videos so you can check when the file is ready.
+
+For a short video without an account, [check the price per call](https://suprsonic.ai/pay-per-call?utm_source=youtube-video-download-api&utm_medium=readme)
+or send an unsigned POST to `/api/pay/video-download`. The HTTP 402 response gives you a quote without charging you.
+An x402 client can then pay on delivery. Stripe MPP takes payment up front.
 
 ## Questions
 
@@ -168,7 +171,7 @@ Made by [Suprsonic](https://suprsonic.ai/?utm_source=youtube-video-download-api&
 
 ## Live Browser Tools, Agent Skills & Hugging Face Spaces
 
-Try Suprsonic capabilities directly in your browser (25 free credits on signup, no card; failed calls cost $0; keyless x402 & Stripe MPP available from `$0.01-$0.18/call`):
+Try Suprsonic capabilities directly in your browser (25 free credits on signup, no card; failed calls on your API key use no credits):
 
 - **Video & Audio:** [TikTok Downloader](https://suprsonic.ai/tiktok-video-downloader), [Facebook Downloader](https://suprsonic.ai/facebook-video-downloader), [Video Clipper](https://suprsonic.ai/video-clipper), [SRT/VTT Subtitle Generator](https://suprsonic.ai/subtitle-generator), [Video to Frames](https://suprsonic.ai/video-to-frames), [Audio Transcriber](https://suprsonic.ai/audio-transcriber), [Ad Breakdown](https://suprsonic.ai/ad-breakdown)
 - **Web Data & Enrichment:** [Email Verifier](https://suprsonic.ai/email-verifier), [Work Email Finder](https://suprsonic.ai/email-finder), [Phone Validator](https://suprsonic.ai/phone-validator), [Google Maps Scraper](https://suprsonic.ai/google-maps-scraper), [Company Enrichment](https://suprsonic.ai/company-enrichment), [Website Screenshot](https://suprsonic.ai/website-screenshot)
@@ -177,7 +180,7 @@ Try Suprsonic capabilities directly in your browser (25 free credits on signup, 
 
 ## Try Live (Zero Login), Hosted MCP & Pricing
 
-- **Zero-login browser playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground?utm_source=github&utm_medium=youtube-video-download-api)
+- **Preview your own video before signing up.** [Paste a YouTube link](https://suprsonic.ai/apis/video-download?utm_source=github&utm_medium=youtube-video-download-api)
 - **Hosted Streamable HTTP MCP (all 29 tools):** `https://suprsonic.ai/v1/mcp` or focused servers `/v1/mcp/web`, `/v1/mcp/enrich`, `/v1/mcp/voice`, `/v1/mcp/video`
 - **9-Framework AI Agent Starter Cookbook:** [github.com/founden-bot/suprsonic-mcp-cookbook](https://github.com/founden-bot/suprsonic-mcp-cookbook)
-- **Pricing ($0 on failed calls):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=youtube-video-download-api), non-expiring packs from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=youtube-video-download-api), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=youtube-video-download-api).
+- **API key pricing** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=youtube-video-download-api), non-expiring packs from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=youtube-video-download-api), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=youtube-video-download-api).
