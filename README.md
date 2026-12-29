@@ -74,8 +74,8 @@ export SUPRSONIC_API_KEY=omk_...
 python examples/download.py "https://www.youtube.com/watch?v=jNQXAC9IVRw" --quality 1080
 ```
 
-And three for what comes next: [a whole playlist or channel](examples/playlist.py), [one part of a video](examples/clip.py) and
-[a webhook that receives the file](examples/webhook.py).
+And four for what comes next: [a whole playlist or channel](examples/playlist.py), [one part of a video](examples/clip.py),
+[a webhook that receives the file](examples/webhook.py) and [a file straight into your S3 bucket](examples/to_s3.py).
 
 For Postman, Insomnia or Bruno import [`postman_collection.json`](postman_collection.json). To generate a client, or to give the API to
 an AI agent as a tool, use [`openapi.json`](openapi.json).
@@ -109,6 +109,7 @@ stays in [`daily/history.csv`](daily/history.csv) like any other.
 | `format` | `mp4` (default), `mp3` or `m4a`. |
 | `start_seconds`, `end_seconds` | Only this part, up to 180 seconds, cut on the exact picture. |
 | `webhook_url` | An https address of yours. The call answers at once, and the file's link is sent there when it is ready. |
+| `upload_url` | An address you signed in your own storage (S3, R2, Google Cloud Storage, Azure). The file is put there: see below. |
 | `background` | Set to `true` for a short request. Check again with `{"job_id":"YOUR_JOB_ID","background":true}`. |
 | `job_id` | In place of `url`: collects a download that was still in progress. |
 
@@ -118,6 +119,11 @@ free. A video of an hour takes 1 to 15 minutes.
 
 **The file.** `download_url` is good for one hour, and the same request within that hour gives the file again at no charge. An MP4 holds H.264 video
 and AAC sound whenever YouTube has the chosen quality in H.264, so it plays everywhere. Up to 12 hours and 2 GB.
+
+**Straight into your own storage.** Send a presigned PUT address as `upload_url` and the file goes into your S3, R2, Google Cloud
+Storage or Azure bucket without passing through your server. The answer comes at once, and `data.upload.state` for its `job_id`
+says `delivered` once it is there. [`examples/to_s3.py`](examples/to_s3.py) does one video, and
+[youtube-to-s3](https://github.com/founden-bot/youtube-to-s3) a whole list.
 
 **No file.** The answer says why, costs nothing, and names a fixed `error.code` for your program:
 

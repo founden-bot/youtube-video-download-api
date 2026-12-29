@@ -71,6 +71,14 @@
                     "webhook_url": "https://api.yourapp.com/hooks/video"
                   }
                 },
+                "upload": {
+                  "summary": "Put the file into my own bucket",
+                  "value": {
+                    "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+                    "quality": "1080",
+                    "upload_url": "https://my-bucket.s3.eu-west-1.amazonaws.com/video.mp4?X-Amz-Signature=..."
+                  }
+                },
                 "backgroundStart": {
                   "summary": "Start a whole audio file and return the job ID",
                   "value": {
@@ -579,6 +587,19 @@
             "maxLength": 2000,
             "description": "An https address of your own server. The call then answers at once with a job_id, and the file's link, or why there is none, is sent to that address as soon as the download ends, so your program never has to wait or ask again."
           },
+          "upload_url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 8000,
+            "description": "An https address in your own storage that you signed for one PUT (a presigned URL of S3, R2, Google Cloud Storage, B2 or any S3-compatible storage, or an Azure SAS link). The call answers at once with a job_id and the file is put there as soon as the download ends. Sign it for longer than the video may take: 12 hours covers the longest recordings."
+          },
+          "upload_headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Headers that PUT needs beside the file's own Content-Type. Azure needs x-ms-blob-type: BlockBlob."
+          },
           "background": {
             "type": "boolean",
             "default": false,
@@ -668,6 +689,34 @@
           },
           "thumbnail_url": {
             "type": "string"
+          },
+          "upload": {
+            "type": "object",
+            "description": "Only for a download asked for with upload_url: how the file's way into your storage stands.",
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "waiting",
+                  "delivered",
+                  "gave_up"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "description": "The address without what signs it."
+              },
+              "last_answer": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "HTTP 200"
+              },
+              "tries": {
+                "type": "integer"
+              }
+            }
           }
         },
         "required": [
