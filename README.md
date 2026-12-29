@@ -36,6 +36,23 @@ email is confirmed, enough for 8 videos, and no card. Or
 [see a video arrive first](https://suprsonic.ai/apis/video-download?utm_source=youtube-video-download-api&utm_medium=readme),
 without an account.
 
+## Short requests for queue workers
+
+With `background: true`, your worker gets the current state in one request. It can exit while the download runs.
+These commands use [Node.js](examples/download.mjs) and the same API key. Use a fresh start key for each new request.
+Keep it for retries if you lose the first response.
+
+```bash
+node examples/download.mjs --start "https://www.youtube.com/watch?v=jNQXAC9IVRw" order-42 m4a
+# If processing, pass data.job_id to your next run after data.retry_after_seconds.
+node examples/download.mjs --check "$JOB_ID"
+```
+
+Each command prints JSON. Repeat the check while `data.status` is `processing`. On `done`, download
+`data.download_url` before `data.expires_at`. Checking the same job again within 24 hours of completion gives you
+a working link at no extra charge. A whole MP4 costs 3 credits, M4A or MP3 costs 2, and waiting costs nothing.
+For clips, use a regular request or a webhook.
+
 ## Examples
 
 Each is one file that uses only what the language brings, waits for long videos and saves the file. Every one of them runs
@@ -92,6 +109,7 @@ stays in [`daily/history.csv`](daily/history.csv) like any other.
 | `format` | `mp4` (default), `mp3` or `m4a`. |
 | `start_seconds`, `end_seconds` | Only this part, up to 180 seconds, cut on the exact picture. |
 | `webhook_url` | An https address of yours. The call answers at once, and the file's link is sent there when it is ready. |
+| `background` | Set to `true` for a short request. Check again with `{"job_id":"YOUR_JOB_ID","background":true}`. |
 | `job_id` | In place of `url`: collects a download that was still in progress. |
 
 **Long videos.** Most videos are in the first answer. When one takes longer than about a minute and a half, the answer says

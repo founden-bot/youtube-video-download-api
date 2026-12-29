@@ -70,6 +70,21 @@
                     "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
                     "webhook_url": "https://api.yourapp.com/hooks/video"
                   }
+                },
+                "backgroundStart": {
+                  "summary": "Start a whole audio file and return the job ID",
+                  "value": {
+                    "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+                    "format": "mp3",
+                    "background": true
+                  }
+                },
+                "backgroundCheck": {
+                  "summary": "Check or collect the file in one short request",
+                  "value": {
+                    "job_id": "vdl_3f9c2a71b04e8d5c6a1f0e92",
+                    "background": true
+                  }
                 }
               }
             }
@@ -563,6 +578,11 @@
             "format": "uri",
             "maxLength": 2000,
             "description": "An https address of your own server. The call then answers at once with a job_id, and the file's link, or why there is none, is sent to that address as soon as the download ends, so your program never has to wait or ask again."
+          },
+          "background": {
+            "type": "boolean",
+            "default": false,
+            "description": "Return the current state without waiting for a whole file. Send background=true again with job_id after retry_after_seconds. For clips, omit this option or send webhook_url."
           }
         }
       },

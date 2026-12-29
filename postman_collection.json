@@ -26,6 +26,10 @@
     {
       "key": "jobId",
       "value": ""
+    },
+    {
+      "key": "backgroundId",
+      "value": ""
     }
   ],
   "item": [
@@ -189,6 +193,84 @@
         "body": {
           "mode": "raw",
           "raw": "{\n  \"job_id\": \"{{jobId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Start a background audio download",
+      "request": {
+        "method": "POST",
+        "description": "Returns immediately and saves the job ID. Use Check a background download after data.retry_after_seconds if processing.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/video/download",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "video",
+            "download"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://www.youtube.com/watch?v=jNQXAC9IVRw\",\n  \"format\": \"mp3\",\n  \"background\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const { data } = pm.response.json();",
+              "if (data && data.job_id) pm.collectionVariables.set('backgroundId', data.job_id); else pm.collectionVariables.unset('backgroundId');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check a background download",
+      "request": {
+        "method": "POST",
+        "description": "Return the current status. Repeat after data.retry_after_seconds while processing. Only the first delivery costs credits.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/video/download",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "video",
+            "download"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"job_id\": \"{{backgroundId}}\",\n  \"background\": true\n}",
           "options": {
             "raw": {
               "language": "json"
