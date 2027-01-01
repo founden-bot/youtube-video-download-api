@@ -83,16 +83,16 @@ an AI agent as a tool, use [`openapi.json`](openapi.json).
 ## How fast it is
 
 <!-- times -->
-Measured on 2026-12-31:
+Measured on 2027-01-01:
 
 | Asked for | Link ready after | What arrived |
 |---|---|---|
-| A 19-second video, best quality it has | 11 s | 0.6 MB, 320x240 h264, 19 s |
-| A Short | 22 s | 25.0 MB, 1080x1920 h264, 64 s |
-| 10 minutes, 1080p | 31 s | 293.1 MB, 1920x1080 h264, 10.6 minutes |
-| 15 seconds from the middle of it | 30 s | 10.4 MB, 1920x1080 h264, 15 s |
-| 14 minutes, sound only (MP3) | 51 s | 20.3 MB, mp3, 14.1 minutes |
-| A 53-minute lecture, 720p | 25 s | 211.0 MB, 1280x720 h264, 45.6 minutes |
+| A 19-second video, best quality it has | 7 s | 0.6 MB, 320x240 h264, 19 s |
+| A Short | 13 s | 25.0 MB, 1080x1920 h264, 64 s |
+| 10 minutes, 1080p | 21 s | 293.1 MB, 1920x1080 h264, 10.6 minutes |
+| 15 seconds from the middle of it | 16 s | 10.4 MB, 1920x1080 h264, 15 s |
+| 14 minutes, sound only (MP3) | 48 s | 20.3 MB, mp3, 14.1 minutes |
+| A 53-minute lecture, 720p | 37 s | 211.0 MB, 1280x720 h264, 45.6 minutes |
 <!-- /times -->
 
 Every row is a real request on a paid key from one of GitHub's machines, repeated each morning. A day on which one does not come
